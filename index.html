@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Segersjö Pizzeria — Uttran</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#C0392B;--dark:#1a1208;--cream:#FDF8F0;--warm:#F5EDD8;--text:#2C1A0E;--muted:#7A6652}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;background:rgba(26,18,8,0.97);backdrop-filter:blur(8px)}
+.nav-logo{font-family:'Playfair Display',serif;color:#FDF8F0;font-size:1.1rem;letter-spacing:0.05em}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{color:rgba(253,248,240,0.7);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:#FDF8F0}
+.nav-call{background:var(--red);color:#FDF8F0;padding:0.5rem 1.2rem;border-radius:2px;font-size:0.85rem;font-weight:500}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:#1a1208}
+.hero-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=1600&auto=format&fit=crop&q=80') center/cover no-repeat;opacity:0.22}
+.hero-content{position:relative;text-align:center;color:#FDF8F0;padding:2rem;max-width:800px}
+.hero-badge{display:inline-block;border:1px solid rgba(253,248,240,0.25);color:rgba(253,248,240,0.6);font-size:0.72rem;letter-spacing:0.2em;text-transform:uppercase;padding:0.4rem 1.2rem;border-radius:100px;margin-bottom:1.5rem}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5.5rem);line-height:1.08;margin-bottom:1.2rem;font-weight:400}
+.hero-title em{color:#E8C547;font-style:normal}
+.hero-sub{color:rgba(253,248,240,0.55);font-size:1rem;font-weight:300;letter-spacing:0.04em;margin-bottom:2.5rem}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--red);color:#FDF8F0;padding:0.9rem 2.2rem;border-radius:2px;font-size:0.9rem;font-weight:500;letter-spacing:0.04em;transition:opacity 0.2s;display:inline-block}
+.btn-primary:hover{opacity:0.85}
+.btn-outline{border:1px solid rgba(253,248,240,0.35);color:#FDF8F0;padding:0.9rem 2.2rem;border-radius:2px;font-size:0.9rem;font-weight:300;letter-spacing:0.04em;transition:border-color 0.2s;display:inline-block}
+.btn-outline:hover{border-color:rgba(253,248,240,0.75)}
+
+/* INFO BAR */
+.info-bar{background:var(--dark);color:#FDF8F0;display:grid;grid-template-columns:repeat(4,1fr)}
+.info-item{padding:1.4rem 1rem;text-align:center;border-right:1px solid rgba(255,255,255,0.07)}
+.info-item:last-child{border-right:none}
+.info-label{font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(253,248,240,0.4);margin-bottom:0.3rem}
+.info-value{font-size:0.9rem;font-weight:500}
+
+/* SECTIONS */
+section{padding:5rem 2rem}
+.container{max-width:1080px;margin:0 auto}
+.section-label{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);margin-bottom:0.6rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:400;margin-bottom:1rem;line-height:1.15}
+
+/* ABOUT */
+.about{background:var(--warm)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-img{border-radius:3px;overflow:hidden;aspect-ratio:4/3}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-text p{color:var(--muted);line-height:1.85;margin-bottom:1rem;font-weight:300;font-size:0.95rem}
+.about-text strong{color:var(--text);font-weight:500}
+
+/* MENU */
+.menu-section{background:var(--cream)}
+.menu-tabs{display:flex;gap:0;margin-bottom:2.5rem;border-bottom:1px solid rgba(44,26,14,0.12);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.menu-tab{padding:0.8rem 1.2rem;font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border:none;border-bottom:2px solid transparent;color:var(--muted);background:none;white-space:nowrap;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.menu-tab.active{color:var(--red);border-bottom-color:var(--red)}
+.menu-tab:hover{color:var(--text)}
+.menu-panel{display:none}
+.menu-panel.active{display:block}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 3rem}
+.menu-category{font-family:'Playfair Display',serif;font-size:1.2rem;margin:2rem 0 0.75rem;color:var(--text);grid-column:1/-1;padding-bottom:0.5rem;border-bottom:1px solid rgba(44,26,14,0.1)}
+.menu-note{font-size:0.78rem;color:var(--muted);font-style:italic;margin-bottom:0.5rem;grid-column:1/-1}
+.menu-item{display:flex;justify-content:space-between;align-items:baseline;padding:0.7rem 0;border-bottom:1px solid rgba(44,26,14,0.06);gap:1rem}
+.menu-item-left{flex:1}
+.menu-item-name{font-size:0.9rem;font-weight:500;color:var(--text)}
+.menu-item-desc{font-size:0.78rem;color:var(--muted);font-weight:300;margin-top:0.1rem;line-height:1.4}
+.menu-item-price{font-size:0.9rem;font-weight:500;color:var(--red);white-space:nowrap;flex-shrink:0}
+
+/* REVIEWS */
+.reviews-section{background:var(--dark);color:#FDF8F0}
+.reviews-section .section-label{color:#E8C547}
+.reviews-section .section-title{color:#FDF8F0}
+.rating-badge{display:inline-flex;align-items:center;gap:0.6rem;background:rgba(232,197,71,0.12);border:1px solid rgba(232,197,71,0.25);padding:0.4rem 1rem;border-radius:100px;margin-bottom:2rem}
+.rating-score{font-family:'Playfair Display',serif;font-size:1.3rem;color:#E8C547}
+.rating-label{font-size:0.78rem;color:rgba(253,248,240,0.55);letter-spacing:0.05em}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.25rem}
+.review-card{background:rgba(253,248,240,0.05);border:1px solid rgba(253,248,240,0.09);border-radius:3px;padding:1.5rem}
+.review-stars{color:#E8C547;letter-spacing:0.05em;margin-bottom:0.75rem;font-size:0.85rem}
+.review-text{font-size:0.88rem;color:rgba(253,248,240,0.75);line-height:1.75;font-weight:300;font-style:italic}
+.review-author{margin-top:1rem;font-size:0.75rem;color:rgba(253,248,240,0.35);letter-spacing:0.04em}
+
+/* CONTACT */
+.contact-section{background:var(--warm)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-row{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.25rem}
+.contact-icon{width:34px;height:34px;background:var(--dark);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon svg{width:15px;height:15px;fill:none;stroke:#FDF8F0;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.contact-detail{font-size:0.88rem;color:var(--muted);line-height:1.6;font-weight:300}
+.contact-detail strong{color:var(--text);font-weight:500;display:block;margin-bottom:0.1rem}
+.call-btn{display:inline-flex;align-items:center;gap:0.75rem;background:var(--red);color:#FDF8F0;padding:0.9rem 2rem;border-radius:2px;font-size:0.9rem;font-weight:500;margin-top:1.5rem;transition:opacity 0.2s}
+.call-btn:hover{opacity:0.85}
+.hours-grid{display:grid;gap:0}
+.hours-row{display:flex;justify-content:space-between;font-size:0.88rem;padding:0.6rem 0;border-bottom:1px solid rgba(44,26,14,0.07)}
+.hours-day{color:var(--muted);font-weight:300}
+.hours-time{font-weight:500;color:var(--text)}
+.map-btn{display:inline-block;margin-top:1.5rem;background:var(--dark);color:#FDF8F0;padding:0.75rem 1.5rem;border-radius:2px;font-size:0.85rem;font-weight:400;transition:opacity 0.2s}
+.map-btn:hover{opacity:0.8}
+
+/* FOOTER */
+footer{background:var(--dark);color:rgba(253,248,240,0.45);text-align:center;padding:2.5rem 2rem;font-size:0.78rem;letter-spacing:0.04em}
+.footer-logo{font-family:'Playfair Display',serif;color:#FDF8F0;font-size:1.1rem;margin-bottom:0.5rem}
+.footer-links{display:flex;gap:1.5rem;justify-content:center;margin:1rem 0;flex-wrap:wrap}
+.footer-links a{color:rgba(253,248,240,0.45);font-size:0.78rem;transition:color 0.2s}
+.footer-links a:hover{color:#FDF8F0}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .info-bar{grid-template-columns:1fr 1fr}
+  .info-item{border-bottom:1px solid rgba(255,255,255,0.07)}
+  .nav-links{display:none}
+  nav{padding:1rem 1.25rem}
+  section{padding:3.5rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Segersjö Pizzeria</div>
+  <ul class="nav-links">
+    <li><a href="#om-oss">Om oss</a></li>
+    <li><a href="#meny">Meny</a></li>
+    <li><a href="#recensioner">Recensioner</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="tel:0853036600" class="nav-call">Ring oss</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Uttran · Öppet alla dagar</div>
+    <h1 class="hero-title">Äkta pizza.<br><em>Hembakat.</em><br>Varje dag.</h1>
+    <p class="hero-sub">Segersjövägen 7, Uttran &nbsp;·&nbsp; 08-530 366 00</p>
+    <div class="hero-actions">
+      <a href="tel:0853036600" class="btn-primary">Ring och beställ</a>
+      <a href="#meny" class="btn-outline">Se hela menyn</a>
+    </div>
+  </div>
+</section>
+
+<!-- INFO BAR -->
+<div class="info-bar">
+  <div class="info-item"><div class="info-label">Öppet</div><div class="info-value">Alla dagar</div></div>
+  <div class="info-item"><div class="info-label">Telefon</div><div class="info-value">08-530 366 00</div></div>
+  <div class="info-item"><div class="info-label">Avhämtning</div><div class="info-value">Bakar till stängning</div></div>
+  <div class="info-item"><div class="info-label">Betyg</div><div class="info-value">4.1 ★ Google</div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="om-oss">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&auto=format&fit=crop&q=80" alt="Färsk pizza ur ugnen">
+      </div>
+      <div class="about-text">
+        <div class="section-label">Om oss</div>
+        <h2 class="section-title">Stora kvalitetspizzor & förstklassiga råvaror</h2>
+        <p>Vi på Segersjö Pizzeria är stolta över att servera <strong>handgjord pizza</strong> med de bästa råvarorna. Varje deg knådas för hand och vi bakar ända till stängning — varje dag i veckan.</p>
+        <p>Hos oss hittar du ett brett utbud — från klassiska pizzor och inbakade favoriter till kebab, pasta, sallader och grillat. Det finns något för hela familjen.</p>
+        <p><strong>Avhämtning välkomnas</strong> och vi erbjuder hemkörning till utvalda postnummer i området.</p>
+        <a href="tel:0853036600" class="btn-primary" style="margin-top:1.5rem">Ring och beställ →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="meny">
+  <div class="container">
+    <div class="section-label">Vår meny</div>
+    <h2 class="section-title">Vad vill du ha idag?</h2>
+
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="showTab('pizzor',this)">Pizzor</button>
+      <button class="menu-tab" onclick="showTab('special',this)">Special & Mozarella</button>
+      <button class="menu-tab" onclick="showTab('inbakade',this)">Inbakade</button>
+      <button class="menu-tab" onclick="showTab('pasta',this)">Pasta & Á la carte</button>
+      <button class="menu-tab" onclick="showTab('grillat',this)">Grillat & Burger</button>
+      <button class="menu-tab" onclick="showTab('kebab',this)">Kebab & Gyros</button>
+      <button class="menu-tab" onclick="showTab('sallader',this)">Sallader</button>
+      <button class="menu-tab" onclick="showTab('familj',this)">Familj</button>
+    </div>
+
+    <!-- PIZZOR -->
+    <div id="tab-pizzor" class="menu-panel active">
+      <div class="menu-grid">
+        <div class="menu-category">Klassiska pizzor</div>
+        <div class="menu-note">Tomat och ost ingår i alla pizzor</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Margarita</div></div><div class="menu-item-price">105:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Fungi</div><div class="menu-item-desc">champinjoner</div></div><div class="menu-item-price">110:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Vesuvio</div><div class="menu-item-desc">skinka</div></div><div class="menu-item-price">110:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Capricciosa</div><div class="menu-item-desc">skinka, champinjoner</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Hawaii</div><div class="menu-item-desc">skinka, ananas</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Big Ben</div><div class="menu-item-desc">bacon, ägg, lök</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tonno</div><div class="menu-item-desc">tonfisk, lök</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Bolognese</div><div class="menu-item-desc">köttfärs</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Paesana</div><div class="menu-item-desc">köttfärs, svartpeppar</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Orientale</div><div class="menu-item-desc">köttfärs, lök, paprika</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Bussola</div><div class="menu-item-desc">skinka, räkor</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Marinara</div><div class="menu-item-desc">räkor, musslor</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Banan</div><div class="menu-item-desc">skinka, banan, curry</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Italia</div><div class="menu-item-desc">skinka, champinjoner, räkor</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Vegetarisk</div><div class="menu-item-desc">champinjoner, paprika, lök, kronärtskocka, oliver</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Quattro</div><div class="menu-item-desc">skinka, musslor, räkor, oliver, kronärtskocka, champinjoner</div></div><div class="menu-item-price">125:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">La Bella</div><div class="menu-item-desc">skinka, champinjoner, lök, räkor, paprika</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Milanese</div><div class="menu-item-desc">champinjoner, köttfärs, svartpeppar</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Carlo</div><div class="menu-item-desc">skinka, köttfärs, salami</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Indiana</div><div class="menu-item-desc">skinka, lök, ananas, räkor, oliver, curry, paprika</div></div><div class="menu-item-price">120:-</div></div>
+      </div>
+    </div>
+
+    <!-- SPECIAL -->
+    <div id="tab-special" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-category">Special pizzor</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Rosella</div><div class="menu-item-desc">lök, köttfärs, paprika, champinjoner</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Amore</div><div class="menu-item-desc">skinka, räkor, banan, curry, fläskfilé</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Kyckling</div><div class="menu-item-desc">kyckling, banan, ananas, curry</div></div><div class="menu-item-price">125:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Gorgonzola</div><div class="menu-item-desc">lök, gorgonzola, salami</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Kebab</div><div class="menu-item-desc">kebabkött, lök, peperoni</div></div><div class="menu-item-price">130:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Oxfilé</div><div class="menu-item-desc">skinka, lök, oxfilé, bearnaisesås, tomatskiror</div></div><div class="menu-item-price">140:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Mexicana</div><div class="menu-item-desc">köttfärs, lök, jalapeño, vitlök, taco-kryddmix, tacosås</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Azteka</div><div class="menu-item-desc">skinka, taco-kryddmix, tacosås, jalapeño, gräddfil</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Acapulco</div><div class="menu-item-desc">oxfilé, vitlök, lök, jalapeño, taco-kryddmix, tacosås</div></div><div class="menu-item-price">140:-</div></div>
+        <div class="menu-category">Mozarella pizzor — 120:-</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Segersjö</div><div class="menu-item-desc">mozarellaost, räkor, skinka, champinjoner</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Mozarelle</div><div class="menu-item-desc">mozarellaost, champinjoner, färska tomater</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Vetricana</div><div class="menu-item-desc">jalapeño, mozarellaost, salami, oliver</div></div><div class="menu-item-price">120:-</div></div>
+      </div>
+    </div>
+
+    <!-- INBAKADE -->
+    <div id="tab-inbakade" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-category">Inbakade pizzor</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Calzone</div><div class="menu-item-desc">skinka</div></div><div class="menu-item-price">110:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Verona</div><div class="menu-item-desc">skinka, räkor</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Rosana</div><div class="menu-item-desc">skinka, champinjoner</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Allep</div><div class="menu-item-desc">skinka, champinjoner, räkor</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-category">Dubbelinbakade pizzor</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Disko</div><div class="menu-item-desc">skinka</div></div><div class="menu-item-price">125:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Super</div><div class="menu-item-desc">skinka, champinjoner, räkor</div></div><div class="menu-item-price">130:-</div></div>
+        <div class="menu-category">Förrätter & Efterrätt</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Vårrullar</div></div><div class="menu-item-price">70:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Friterad banan med glass</div></div><div class="menu-item-price">80:-</div></div>
+      </div>
+    </div>
+
+    <!-- PASTA -->
+    <div id="tab-pasta" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-category">Pasta</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Lasagne</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Carbonara</div><div class="menu-item-desc">bacon, ägg, lök</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Bolognese</div><div class="menu-item-desc">köttfärs</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Indiana</div><div class="menu-item-desc">kyckling, paprika, lök, champinjoner, ananas, curry, grädde</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Vegata</div><div class="menu-item-desc">paprika</div></div><div class="menu-item-price">115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Oxfilé</div><div class="menu-item-desc">pasta, champinjoner, lök, svartpeppar, grädde</div></div><div class="menu-item-price">130:-</div></div>
+        <div class="menu-category">Á La Carte</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Pytt i panna</div><div class="menu-item-desc">ägg, rödbitor, grönsaker</div></div><div class="menu-item-price">110:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Chicken nuggets</div><div class="menu-item-desc">pommes frites</div></div><div class="menu-item-price">110:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Inbakad fisk</div><div class="menu-item-desc">pommes frites</div></div><div class="menu-item-price">110:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Schnitzel</div><div class="menu-item-desc">béarnaisesås, pommes frites, grönsaker</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Rödspätta</div><div class="menu-item-desc">kokt potatis, remouladsås</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Grillbiff</div><div class="menu-item-desc">béarnaisesås, pommes frites, grönsaker</div></div><div class="menu-item-price">150:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Plankstek</div></div><div class="menu-item-price">180:-</div></div>
+      </div>
+    </div>
+
+    <!-- GRILLAT -->
+    <div id="tab-grillat" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-category">Grillat — lök, sallad & dressing ingår</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Hamburgare med bröd</div><div class="menu-item-desc">90g / 150g</div></div><div class="menu-item-price">65 / 70:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Hamburgare med pommes frites</div><div class="menu-item-desc">90g / 150g</div></div><div class="menu-item-price">105 / 115:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Cheeseburgare med bröd</div><div class="menu-item-desc">90g / 150g</div></div><div class="menu-item-price">75 / 80:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Cheeseburgare med pommes frites</div><div class="menu-item-desc">90g / 150g</div></div><div class="menu-item-price">110 / 115:-</div></div>
+        <div class="menu-category">Måltider</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Lilla målet</div><div class="menu-item-desc">Hamburgare 90g, pommes frites, liten dryck 33cl</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Stora målet</div><div class="menu-item-desc">Hamburgare 150g, pommes frites, liten dryck 33cl</div></div><div class="menu-item-price">125:-</div></div>
+      </div>
+    </div>
+
+    <!-- KEBAB -->
+    <div id="tab-kebab" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-category">Kebab</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Kebab med bröd</div></div><div class="menu-item-price">90:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Kebabrulle</div></div><div class="menu-item-price">110:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Kebabtallrik</div><div class="menu-item-desc">pommes frites / ris</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-category">Kyckling</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Kycklingkebab med bröd</div></div><div class="menu-item-price">90:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Kycklingrulle</div></div><div class="menu-item-price">110:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Kycklingkebabtallrik</div><div class="menu-item-desc">pommes frites / ris</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-category">Gyros & Falafel</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Gyrostallrik</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Gyrosrulle</div></div><div class="menu-item-price">110:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Gyrosrulle med bröd</div></div><div class="menu-item-price">90:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Falafel i rulle</div><div class="menu-item-desc">sallad, lök, tomat — valfri dressing: vitlökssås, curry, Rhode Island</div></div><div class="menu-item-price">110:-</div></div>
+      </div>
+    </div>
+
+    <!-- SALLADER -->
+    <div id="tab-sallader" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-category">Sallader — 120:-</div>
+        <div class="menu-note">Tomat, gurka, isbergssallad och bröd ingår. Valfri dressing: Rhode Island, vitlök eller vinägrette</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Tonfisk</div><div class="menu-item-desc">tonfisk, lök</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Grekisk</div><div class="menu-item-desc">salladost, lök, oliver</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Ost & Skinka</div><div class="menu-item-desc">skinka, ost, ananas</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Västkust</div><div class="menu-item-desc">räkor, musslor</div></div><div class="menu-item-price">120:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Kyckling</div><div class="menu-item-desc">kyckling, ananas</div></div><div class="menu-item-price">120:-</div></div>
+      </div>
+    </div>
+
+    <!-- FAMILJ -->
+    <div id="tab-familj" class="menu-panel">
+      <div class="menu-grid">
+        <div class="menu-category">Familjepizzor — 3–4 personer · 2L läsk ingår</div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Vanliga pizzor</div></div><div class="menu-item-price">360:-</div></div>
+        <div class="menu-item"><div class="menu-item-left"><div class="menu-item-name">Special pizzor</div></div><div class="menu-item-price">400:-</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="recensioner">
+  <div class="container">
+    <div class="section-label">Recensioner</div>
+    <h2 class="section-title">Vad säger våra gäster?</h2>
+    <div class="rating-badge">
+      <span class="rating-score">4.1</span>
+      <span class="rating-label">★ Google recensioner</span>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Det här stället är hur Lilla vårsta pizzerian brukade vara och det var min favorit pizzeria. Billigt, skönt och bra mat."</p>
+        <div class="review-author">— Google recension &nbsp;·&nbsp; Mat: 5 · Service: 4 · Stämning: 5</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Enda hemkörning av mat för postnummer 14791! Pizzorna var varma när dom kom. Godaste capricciosa jag ätit på länge. Pastan vi beställde var riktigt bra också. Tack för att ni finns!"</p>
+        <div class="review-author">— Google recension</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Godaste maten någonsin! Mysigt och trevlig personal. Fantastisk miljö. Rekommenderas varmt!"</p>
+        <div class="review-author">— Google recension</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="kontakt">
+  <div class="container">
+    <div class="contact-grid">
+      <div>
+        <div class="section-label">Hitta oss</div>
+        <h2 class="section-title">Kontakt</h2>
+        <div class="contact-row">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-detail"><strong>Adress</strong>Segersjövägen 7, 147 61 Uttran</div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.4 1.13 2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="contact-detail"><strong>Telefon</strong><a href="tel:0853036600" style="color:var(--red);font-weight:500">08-530 366 00</a></div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </div>
+          <div class="contact-detail"><strong>Facebook</strong><a href="https://www.facebook.com/pages/Segersjö-Pizzeria/167736350825042" target="_blank" style="color:var(--red)">Segersjö Pizzeria på Facebook</a></div>
+        </div>
+        <a href="tel:0853036600" class="call-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.4 1.13 2 2 0 012 .18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Ring och beställ
+        </a>
+      </div>
+      <div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:400;margin-bottom:1.5rem;color:var(--text)">Öppettider</h3>
+        <div class="hours-grid">
+          <div class="hours-row"><span class="hours-day">Måndag</span><span class="hours-time">11:00–21:00</span></div>
+          <div class="hours-row"><span class="hours-day">Tisdag</span><span class="hours-time">11:00–21:00</span></div>
+          <div class="hours-row"><span class="hours-day">Onsdag</span><span class="hours-time">11:00–22:00</span></div>
+          <div class="hours-row"><span class="hours-day">Torsdag</span><span class="hours-time">11:00–21:00</span></div>
+          <div class="hours-row"><span class="hours-day">Fredag</span><span class="hours-time">11:00–22:00</span></div>
+          <div class="hours-row"><span class="hours-day">Lördag</span><span class="hours-time">12:00–22:00</span></div>
+          <div class="hours-row"><span class="hours-day">Söndag</span><span class="hours-time">12:00–21:00</span></div>
+        </div>
+        <p style="margin-top:1rem;font-size:0.82rem;color:var(--muted);font-weight:300;font-style:italic">Pizza för avhämtning — vi bakar till stängning</p>
+        <a href="https://maps.google.com/?q=Segersjövägen+7,+147+61+Uttran" target="_blank" class="map-btn">Öppna i Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Segersjö Pizzeria</div>
+  <p>Segersjövägen 7, 147 61 Uttran</p>
+  <div class="footer-links">
+    <a href="#om-oss">Om oss</a>
+    <a href="#meny">Meny</a>
+    <a href="#recensioner">Recensioner</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="https://www.facebook.com/pages/Segersjö-Pizzeria/167736350825042" target="_blank">Facebook</a>
+  </div>
+  <p>© 2025 Segersjö Pizzeria · 08-530 366 00</p>
+</footer>
+
+<script>
+function showTab(id, el) {
+  document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+
+</body>
+</html>
